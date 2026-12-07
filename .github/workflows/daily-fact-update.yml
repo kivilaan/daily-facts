@@ -2,8 +2,11 @@ name: Daily Fact Update
 
 on:
   schedule:
-    # 03:00 UTC every day
-    - cron: '0 3 * * *'
+    # 03:17 UTC every day (off the top of the hour — GitHub Actions'
+    # scheduler is documented to delay or drop runs queued exactly at
+    # :00, which is why this had been drifting later each day and
+    # skipping some days entirely).
+    - cron: '17 3 * * *'
   workflow_dispatch: {}
 
 permissions:
