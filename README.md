@@ -7,7 +7,7 @@ biology, and mathematics.
 ## Features
 
 - **Daily curated picks** — a GitHub Actions job runs every day and selects
-  5 new facts from `data/facts-pool.json`, avoiding recent repeats, and
+  6 new facts from `data/facts-pool.json`, avoiding recent repeats, and
   writes the result to `data/daily.json`.
 - **Randomize** — the 🎲 button on the dashboard picks a fresh fact on
   demand from the pool (respecting the active filter).
@@ -27,9 +27,9 @@ index.html              Dashboard markup
 css/style.css            Styling (light/dark aware)
 js/app.js                 Client-side logic (filtering, randomize, translation)
 data/facts-pool.json     The full curated fact pool (source of truth)
-data/daily.json          Today's 5 selected fact IDs (auto-generated)
+data/daily.json          Today's 6 selected fact IDs (auto-generated)
 data/history.json        Rolling window of recently-used fact IDs (auto-generated)
-scripts/select-daily-facts.js   Node script that picks the day's 5 facts
+scripts/select-daily-facts.js   Node script that picks the day's 6 facts
 .github/workflows/daily-fact-update.yml   Scheduled job that runs the script daily
 ```
 
@@ -47,7 +47,7 @@ python3 -m http.server 8000
 
 This repo ships two workflows:
 
-- `.github/workflows/daily-fact-update.yml` — picks 5 new facts every day
+- `.github/workflows/daily-fact-update.yml` — picks 6 new facts every day
   and commits `data/daily.json` / `data/history.json`.
 - `.github/workflows/deploy-pages.yml` — republishes the site to GitHub
   Pages on every push to the default branch (so it also fires right after

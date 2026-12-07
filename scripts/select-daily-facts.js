@@ -10,7 +10,7 @@ const ROOT = path.join(__dirname, '..');
 const POOL_PATH = path.join(ROOT, 'data', 'facts-pool.json');
 const DAILY_PATH = path.join(ROOT, 'data', 'daily.json');
 const HISTORY_PATH = path.join(ROOT, 'data', 'history.json');
-const PICKS_PER_DAY = 5;
+const PICKS_PER_DAY = 6;
 
 function todayUTC() {
   return new Date().toISOString().slice(0, 10); // YYYY-MM-DD
