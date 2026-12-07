@@ -8,6 +8,7 @@
     history: { en: 'History', et: 'Ajalugu' },
     geography: { en: 'Geography', et: 'Geograafia' },
     biology: { en: 'Biology', et: 'Bioloogia' },
+    mathematics: { en: 'Mathematics', et: 'Matemaatika' },
   };
 
   const TAG_LABELS = {
@@ -25,6 +26,10 @@
     mountains: { en: 'Mountains', et: 'Mäed' },
     'animal-biology': { en: 'Animal Biology', et: 'Loomabioloogia' },
     'human-biology': { en: 'Human Biology', et: 'Inimese bioloogia' },
+    numbers: { en: 'Numbers', et: 'Arvud' },
+    geometry: { en: 'Geometry', et: 'Geomeetria' },
+    'famous-problems': { en: 'Famous Problems', et: 'Kuulsad probleemid' },
+    'history-of-math': { en: 'History of Math', et: 'Matemaatika ajalugu' },
   };
 
   const STORAGE_KEYS = {

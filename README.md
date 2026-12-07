@@ -1,8 +1,8 @@
 # Fact of the Day
 
 A small static dashboard that surfaces one obscure trivia fact a day, drawn
-from a curated pool spanning technology, science, history, geography, and
-biology.
+from a curated pool spanning technology, science, history, geography,
+biology, and mathematics.
 
 ## Features
 
@@ -12,10 +12,10 @@ biology.
 - **Randomize** — the 🎲 button on the dashboard picks a fresh fact on
   demand from the pool (respecting the active filter).
 - **Category / domain filter** — filter by broad category (Technology,
-  Science, History, Geography, Biology) and then by a specific domain
-  within it (e.g. Space, World History, Animal Biology). The choice is
-  remembered in the browser, so the dashboard stays focused on that domain
-  until you change it.
+  Science, History, Geography, Biology, Mathematics) and then by a specific
+  domain within it (e.g. Space, World History, Animal Biology, Famous
+  Problems). The choice is remembered in the browser, so the dashboard
+  stays focused on that domain until you change it.
 - **Estonian translation** — every fact ships with a pre-written Estonian
   translation. The EN/ET toggle switches the whole dashboard's language
   instantly, no external API calls required.
@@ -79,7 +79,7 @@ Append new entries to the `pool` array in `data/facts-pool.json`:
 ```
 
 - `category` must be one of: `technology`, `science`, `history`,
-  `geography`, `biology`.
+  `geography`, `biology`, `mathematics`.
 - `tag` is a finer-grained domain label used for the sub-filter (e.g.
   `space`, `world-history`, `animal-biology`). Reuse an existing tag or
   introduce a new one — the UI picks up tags automatically.
