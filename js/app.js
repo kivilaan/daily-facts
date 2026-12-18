@@ -9,6 +9,7 @@
     geography: { en: 'Geography', et: 'Geograafia' },
     biology: { en: 'Biology', et: 'Bioloogia' },
     mathematics: { en: 'Mathematics', et: 'Matemaatika' },
+    language: { en: 'Language', et: 'Keel' },
   };
 
   const TAG_LABELS = {
@@ -30,6 +31,10 @@
     geometry: { en: 'Geometry', et: 'Geomeetria' },
     'famous-problems': { en: 'Famous Problems', et: 'Kuulsad probleemid' },
     'history-of-math': { en: 'History of Math', et: 'Matemaatika ajalugu' },
+    etymology: { en: 'Etymology', et: 'Etümoloogia' },
+    'writing-systems': { en: 'Writing Systems', et: 'Kirjasüsteemid' },
+    grammar: { en: 'Grammar', et: 'Grammatika' },
+    multilingualism: { en: 'Multilingualism', et: 'Mitmekeelsus' },
   };
 
   const STORAGE_KEYS = {
