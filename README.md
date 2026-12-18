@@ -1,14 +1,14 @@
 # Fact of the Day
 
-A small static dashboard that surfaces one obscure trivia fact a day, drawn
-from a curated pool spanning technology, science, history, geography,
-biology, and mathematics.
+A small static dashboard that surfaces obscure trivia facts, refreshed
+every 3 days, drawn from a curated pool spanning technology, science,
+history, geography, biology, and mathematics.
 
 ## Features
 
-- **Daily curated picks** — a GitHub Actions job runs every day and selects
-  6 new facts from `data/facts-pool.json`, avoiding recent repeats, and
-  writes the result to `data/daily.json`.
+- **Curated picks every 3 days** — a GitHub Actions job runs on that cadence
+  and selects 6 new facts from `data/facts-pool.json`, avoiding recent
+  repeats, and writes the result to `data/daily.json`.
 - **Randomize** — the 🎲 button on the dashboard picks a fresh fact on
   demand from the pool (respecting the active filter).
 - **Category / domain filter** — filter by broad category (Technology,
@@ -19,6 +19,9 @@ biology, and mathematics.
 - **Estonian translation** — every fact ships with a pre-written Estonian
   translation. The EN/ET toggle switches the whole dashboard's language
   instantly, no external API calls required.
+- **Email notification** — a Claude scheduled task checks in a few hours
+  after each refresh and emails a summary of the new picks (see
+  "Email notifications" below).
 
 ## Project structure
 
@@ -27,10 +30,10 @@ index.html              Dashboard markup
 css/style.css            Styling (light/dark aware)
 js/app.js                 Client-side logic (filtering, randomize, translation)
 data/facts-pool.json     The full curated fact pool (source of truth)
-data/daily.json          Today's 6 selected fact IDs (auto-generated)
+data/daily.json          Current 6 selected fact IDs (auto-generated)
 data/history.json        Rolling window of recently-used fact IDs (auto-generated)
-scripts/select-daily-facts.js   Node script that picks the day's 6 facts
-.github/workflows/daily-fact-update.yml   Scheduled job that runs the script daily
+scripts/select-daily-facts.js   Node script that picks the current facts
+.github/workflows/daily-fact-update.yml   Scheduled job that runs the script every 3 days
 ```
 
 ## Running locally
@@ -47,11 +50,11 @@ python3 -m http.server 8000
 
 This repo ships two workflows:
 
-- `.github/workflows/daily-fact-update.yml` — picks 6 new facts every day
-  and commits `data/daily.json` / `data/history.json`.
+- `.github/workflows/daily-fact-update.yml` — picks 6 new facts every 3
+  days and commits `data/daily.json` / `data/history.json`.
 - `.github/workflows/deploy-pages.yml` — republishes the site to GitHub
   Pages on every push to the default branch (so it also fires right after
-  the daily fact update commits).
+  the fact-update job commits).
 
 GitHub Pages only publishes for free on **public** repositories (private
 repos need a paid GitHub plan). Two settings have to be flipped once by a
@@ -60,15 +63,25 @@ to build this:
 
 1. **Settings → General → Danger Zone → Change visibility → Make public.**
 2. **Settings → Actions → General → Workflow permissions** — select "Read
-   and write permissions" so the daily job can commit its updates.
+   and write permissions" so the fact-update job can commit its updates.
 3. The first run of `deploy-pages.yml` will attempt to enable Pages itself
    (via `actions/configure-pages`) with source "GitHub Actions". If that
    step fails, enable it manually once at **Settings → Pages → Build and
    deployment → Source → GitHub Actions**, then re-run the workflow.
 
-After that, every push (including the daily automated fact update) will
+After that, every push (including the automated fact update) will
 redeploy the live site automatically. You can also trigger either workflow
 manually from the **Actions** tab ("Run workflow").
+
+## Email notifications
+
+A Claude Code Remote scheduled task (not a GitHub Action, so it needs no
+secrets in this repo) fires a few hours after each `daily-fact-update.yml`
+run. It checks that `data/daily.json` is current, emails a summary of the
+new picks, and if the GitHub Actions run was delayed or failed, retries a
+couple of times before falling back to a manual `workflow_dispatch` and an
+email either way. Manage or cancel it from the Claude session that created
+it (list/update/delete the scheduled task named "Fact of the Day email").
 
 ## Adding more facts
 
@@ -85,5 +98,5 @@ Append new entries to the `pool` array in `data/facts-pool.json`:
   introduce a new one — the UI picks up tags automatically.
 - `id` must be unique.
 
-The daily selection script will start including new facts in its rotation
+The selection script will start including new facts in its rotation
 automatically.
