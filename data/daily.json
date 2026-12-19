@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "factIds": [
-    "math-06",
-    "sci-08",
-    "bio-08",
-    "sci-04",
-    "tech-09",
-    "math-10"
+    "geo-10",
+    "lang-06",
+    "sci-03",
+    "lang-02",
+    "lang-05",
+    "lang-08"
   ],
-  "generatedAt": "2026-12-18T11:17:39.171Z"
+  "generatedAt": "2026-12-19T09:08:33.201Z"
 }
